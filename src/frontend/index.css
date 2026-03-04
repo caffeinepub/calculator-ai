@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Bricolage Grotesque — Display ── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ── Geist Mono — Monospace (calculator display) ── */
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ── Sora — Body / Chat ── */
+@font-face {
+  font-family: "Sora";
+  src: url("/assets/fonts/Sora[wght].woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Dark-first design — single mode */
+    --background: 0.12 0.008 260;
+    --foreground: 0.93 0.012 260;
+
+    --card: 0.16 0.012 260;
+    --card-foreground: 0.93 0.012 260;
+
+    --popover: 0.18 0.014 260;
+    --popover-foreground: 0.93 0.012 260;
+
+    /* Primary — electric cyan */
+    --primary: 0.78 0.18 200;
+    --primary-foreground: 0.1 0.02 200;
+
+    /* Secondary — deep navy surface */
+    --secondary: 0.2 0.02 260;
+    --secondary-foreground: 0.85 0.02 260;
+
+    --muted: 0.19 0.015 260;
+    --muted-foreground: 0.55 0.02 260;
+
+    /* Accent — warm amber for equals/action */
+    --accent: 0.76 0.18 60;
+    --accent-foreground: 0.1 0.02 60;
+
+    --destructive: 0.68 0.22 22;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.28 0.02 260;
+    --input: 0.22 0.015 260;
+    --ring: 0.78 0.18 200;
+
+    /* Operator colors */
+    --op-add: 0.72 0.20 142;
+    --op-sub: 0.7 0.22 22;
+    --op-mul: 0.72 0.20 280;
+    --op-div: 0.75 0.21 60;
+
+    --chart-1: 0.78 0.18 200;
+    --chart-2: 0.72 0.20 142;
+    --chart-3: 0.76 0.18 60;
+    --chart-4: 0.68 0.22 22;
+    --chart-5: 0.72 0.20 280;
+
+    --sidebar: 0.14 0.01 260;
+    --sidebar-foreground: 0.93 0.012 260;
+    --sidebar-primary: 0.78 0.18 200;
+    --sidebar-primary-foreground: 0.1 0.02 200;
+    --sidebar-accent: 0.2 0.02 260;
+    --sidebar-accent-foreground: 0.85 0.02 260;
+    --sidebar-border: 0.28 0.02 260;
+    --sidebar-ring: 0.78 0.18 200;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Sora", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Custom utilities for operator colors */
+@layer utilities {
+  .bg-op-add {
+    background-color: oklch(var(--op-add));
+  }
+  .bg-op-sub {
+    background-color: oklch(var(--op-sub));
+  }
+  .bg-op-mul {
+    background-color: oklch(var(--op-mul));
+  }
+  .bg-op-div {
+    background-color: oklch(var(--op-div));
+  }
+  .text-op-add {
+    color: oklch(var(--op-add));
+  }
+  .text-op-sub {
+    color: oklch(var(--op-sub));
+  }
+  .text-op-mul {
+    color: oklch(var(--op-mul));
+  }
+  .text-op-div {
+    color: oklch(var(--op-div));
+  }
+
+  .glow-cyan {
+    box-shadow:
+      0 0 20px oklch(0.78 0.18 200 / 0.25),
+      0 0 40px oklch(0.78 0.18 200 / 0.1);
+  }
+
+  .glow-amber {
+    box-shadow:
+      0 0 20px oklch(0.76 0.18 60 / 0.35),
+      0 0 40px oklch(0.76 0.18 60 / 0.15);
+  }
+
+  .text-display {
+    font-family: "Geist Mono", monospace;
+  }
+
+  .font-display-heading {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+}
